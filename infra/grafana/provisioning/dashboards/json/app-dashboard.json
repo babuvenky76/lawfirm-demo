@@ -1,0 +1,55 @@
+{
+  "id": null,
+  "uid": "lawfirm-app-metrics",
+  "title": "Law Firm AI - Application",
+  "timezone": "browser",
+  "schemaVersion": 38,
+  "version": 1,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "API Requests/s",
+      "datasource": "Prometheus",
+      "targets": [
+        { "expr": "sum(rate(app_requests_total[1m]))" }
+      ],
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 3 }
+    },
+    {
+      "type": "stat",
+      "title": "LLM Calls/s",
+      "datasource": "Prometheus",
+      "targets": [
+        { "expr": "sum(rate(llm_requests_total[1m]))" }
+      ],
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 3 }
+    },
+    {
+      "type": "gauge",
+      "title": "API 95th latency (ms)",
+      "datasource": "Prometheus",
+      "targets": [
+        { "expr": "histogram_quantile(0.95, sum(rate(app_request_duration_seconds_bucket[5m])) by (le)) * 1000" }
+      ],
+      "gridPos": { "x": 0, "y": 3, "w": 6, "h": 4 }
+    },
+    {
+      "type": "gauge",
+      "title": "LLM 95th latency (ms)",
+      "datasource": "Prometheus",
+      "targets": [
+        { "expr": "histogram_quantile(0.95, sum(rate(llm_request_duration_seconds_bucket[5m])) by (le)) * 1000" }
+      ],
+      "gridPos": { "x": 6, "y": 3, "w": 6, "h": 4 }
+    },
+    {
+      "type": "graph",
+      "title": "API Error Rate",
+      "datasource": "Prometheus",
+      "targets": [
+        { "expr": "sum(rate(app_requests_total{status=~\"5..\"}[5m]))" }
+      ],
+      "gridPos": { "x": 0, "y": 7, "w": 12, "h": 6 }
+    }
+  ]
+}

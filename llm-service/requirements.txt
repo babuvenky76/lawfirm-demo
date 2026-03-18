@@ -1,0 +1,11 @@
+fastapi==0.115.0
+uvicorn==0.30.6
+httpx==0.27.2
+python-dotenv==1.0.1
+langchain==0.3.7
+langchain-community==0.3.7
+langchain-core==0.3.28
+langfuse==2.35.0
+pydantic==2.9.2
+langgraph==0.2.73
+prometheus-client==0.21.0
